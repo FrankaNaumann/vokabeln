@@ -139,12 +139,15 @@
     <div class="dialog-box konto-box">
       <h2 id="konto-titel">Anmelden</h2>
       <form id="konto-form">
-        <p class="konto-hinweis">Mit einem Konto wird dein Lernstand gespeichert, und du kannst am Handy und am Laptop weiterlernen.</p>
+        <p class="konto-hinweis">Mit einem Konto wird dein Lernstand gespeichert und auf all deinen Geräten abgeglichen. Du musst dich aber nicht anmelden, um zu lernen.</p>
         <label class="feld">Benutzername
           <input id="konto-name" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
         </label>
         <label class="feld">Passwort (mind. 6 Zeichen)
-          <input id="konto-passwort" type="password" autocomplete="current-password">
+          <span class="passwort-zeile">
+            <input id="konto-passwort" type="password" autocomplete="current-password">
+            <button type="button" id="konto-auge" class="auge" aria-label="Passwort anzeigen" aria-pressed="false"></button>
+          </span>
         </label>
         <p id="konto-fehler" class="konto-fehler" hidden></p>
         <div class="knoepfe">

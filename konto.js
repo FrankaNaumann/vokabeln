@@ -22,6 +22,11 @@ const Konto = (() => {
   const KONTO_SPEICHER = "vok-konto";          // Token + Benutzername
   const GELOESCHT_SPEICHER = "vok-geloescht";  // zurückgesetzte Karten
   const $ = (id) => document.getElementById(id);
+  // Kleine Strich-Symbole (SVG = Bild aus Linien, färbt sich wie der Text)
+  const svg = (inhalt) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inhalt}</svg>`;
+  const PERSON = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>');
+  const AUGE = svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+  const AUGE_ZU = svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>');
 
   let konto = lies(KONTO_SPEICHER);            // { token, id, name } oder null
   let geloescht = lies(GELOESCHT_SPEICHER) || {};
@@ -149,7 +154,8 @@ const Konto = (() => {
   function zeigeStatus(text) {
     const k = $("konto-knopf");
     if (!k) return;
-    k.textContent = konto ? `👤 ${konto.name} · ${text || status || "angemeldet"}` : status === "Bitte neu anmelden" ? "Bitte neu anmelden" : "Anmelden";
+    if (konto) k.innerHTML = `${PERSON}<span>${konto.name} · ${text || status || "angemeldet"}</span>`; // name ist nur a–z, 0–9, _
+    else k.textContent = status === "Bitte neu anmelden" ? "Bitte neu anmelden" : "Anmelden";
     $("fuss-speicher").textContent = konto
       ? `Angemeldet als ${konto.name}: Dein Lernstand wird auf deinem Server gespeichert und auf allen Geräten abgeglichen.`
       : "Nicht angemeldet: Dein Lernstand wird nur in diesem Browser gespeichert.";
@@ -195,6 +201,15 @@ const Konto = (() => {
 
   function start() {
     $("konto-knopf").addEventListener("click", oeffneFenster);
+    // Auge: Passwort zeigen oder verstecken
+    $("konto-auge").innerHTML = AUGE;
+    $("konto-auge").addEventListener("click", () => {
+      const feld = $("konto-passwort"), zeigen = feld.type === "password";
+      feld.type = zeigen ? "text" : "password";
+      $("konto-auge").innerHTML = zeigen ? AUGE_ZU : AUGE;
+      $("konto-auge").setAttribute("aria-label", zeigen ? "Passwort verstecken" : "Passwort anzeigen");
+      $("konto-auge").setAttribute("aria-pressed", String(zeigen));
+    });
     $("konto-form").addEventListener("submit", (e) => { e.preventDefault(); absenden(false); });
     $("konto-neu").addEventListener("click", () => absenden(true));
     $("konto-schliessen").addEventListener("click", schliesseFenster);

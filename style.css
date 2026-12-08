@@ -217,8 +217,10 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px}
 .block-wahl select{min-height:40px;font-size:16px;padding:0 8px;border:2px solid var(--rand);border-radius:10px;background:var(--karte);color:var(--ink)}
 .zuruecksetzen{margin-top:22px}
 .zuruecksetzen .knopf{border-color:var(--rand);color:var(--leise);font-weight:400}
-.dialog{position:fixed;inset:0;background:rgba(7,19,34,.55);display:grid;place-items:center;padding:16px;z-index:10}
-.dialog-box{background:var(--karte);border-radius:var(--ecken);border-top:8px solid var(--falsch);padding:24px;max-width:440px;width:100%}
+/* Fenster: ist es höher als der Bildschirm (Handy mit Tastatur), kann man darin scrollen */
+.dialog{position:fixed;inset:0;background:rgba(7,19,34,.55);display:flex;padding:16px;z-index:10;overflow-y:auto;overscroll-behavior:contain}
+body:has(.dialog:not([hidden])){overflow:hidden} /* Seite dahinter bewegt sich nicht mit */
+.dialog-box{margin:auto;background:var(--karte);border-radius:var(--ecken);border-top:8px solid var(--falsch);padding:24px;max-width:440px;width:100%}
 .dialog-box h2{margin:0 0 8px;font-size:26px;line-height:1.15}
 .dialog-box .knoepfe{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
 .knopf.gefahr{background:var(--falsch);border-color:var(--falsch);color:#fff}
@@ -282,8 +284,15 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px}
 /* ---------- Konto (Anmelden, konto.js) ---------- */
 .konto-knopf{margin-left:auto;align-self:center;border:1.5px solid var(--kopf-ink);border-radius:999px;background:transparent;color:var(--kopf-ink);min-height:40px;padding:0 14px;cursor:pointer;font-weight:700;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .konto-knopf:hover{background:rgba(255,255,255,.12)}
+.konto-knopf{display:inline-flex;align-items:center;gap:7px}
+.konto-knopf svg{flex:none}
+.konto-knopf span{overflow:hidden;text-overflow:ellipsis}
 .konto-box{border-top-color:var(--knopf)}
 .konto-hinweis{margin:0 0 12px;color:var(--leise)}
 .feld{display:block;font-weight:700;margin-bottom:12px}
 .feld input{display:block;width:100%;margin-top:4px;min-height:46px;font-size:16px;padding:0 12px;border:2px solid var(--rand);border-radius:10px;background:var(--bg);color:var(--ink)}
+.passwort-zeile{position:relative;display:block}
+.passwort-zeile input{padding-right:52px}
+.auge{position:absolute;right:4px;bottom:3px;width:44px;height:40px;border:0;background:transparent;color:var(--leise);cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.auge:hover{color:var(--ink)}
 .konto-fehler{color:var(--falsch);font-weight:700;margin:0}
