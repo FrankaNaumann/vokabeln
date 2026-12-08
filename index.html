@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  index.html = das Gerüst der Website.
+  Hier steht nur, WELCHE Bereiche es gibt. Wie sie aussehen, steht in style.css,
+  was beim Klicken passiert, steht in app.js, und die Vokabeln stehen in vokabeln.js.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocabolario Italiano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Kopfzeile -->
+  <header class="kopf">
+    <a class="logo" href="#start"><span class="marker">Vocabolario</span> <span class="logo-zusatz">Italiano</span></a>
+    <p class="kopf-info">Karteikarten fürs Leben in L'Aquila</p>
+    <button type="button" id="konto-knopf" class="konto-knopf">Anmelden</button>
+  </header>
+
+  <main>
+    <!-- Ansicht 1: Startseite mit Ordnern und Lektionen -->
+    <section id="ansicht-start" class="ansicht"></section>
+
+    <!-- Ansicht 2: Karteikarten lernen -->
+    <section id="ansicht-lernen" class="ansicht" hidden>
+      <div class="leiste">
+        <a class="zurueck" href="#start">← Übersicht</a>
+        <h1 id="lern-titel" class="lern-titel"></h1>
+        <span id="lern-zaehler" class="zaehler"></span>
+      </div>
+
+      <div class="optionen">
+        <div class="umschalter" role="group" aria-label="Lernart">
+          <button type="button" data-modus="karten">Karteikarten</button>
+          <button type="button" data-modus="tippen">Eintippen</button>
+        </div>
+        <div class="umschalter" id="richtungen" role="group" aria-label="Abfragerichtung">
+          <button type="button" data-richtung="it-de">Italienisch → Deutsch</button>
+          <button type="button" data-richtung="de-it">Deutsch → Italienisch</button>
+          <button type="button" data-richtung="mix">Gemischt</button>
+        </div>
+        <p class="tipp-info" id="tipp-info" hidden>Du siehst Deutsch und tippst Italienisch.</p>
+        <label class="block-wahl" for="block">Neue Karten pro Block
+          <select id="block">
+            <option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="999">alle</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="fortschritt"><div id="lern-balken"></div></div>
+
+      <div id="karten-bereich">
+        <div id="karte" class="karte" tabindex="0" role="button" aria-label="Karte umdrehen">
+          <div class="seite vorne">
+            <span class="sprache" id="vorne-sprache"></span>
+            <span class="stapel-marke" id="karte-stapel"></span>
+            <p class="wort" id="vorne-wort"></p>
+            <button type="button" class="ton" id="vorne-ton" aria-label="Aussprache anhören"></button>
+            <span class="tipp">Tippen zum Umdrehen</span>
+          </div>
+          <div class="seite hinten">
+            <span class="sprache" id="hinten-sprache"></span>
+            <p class="wort" id="hinten-wort"></p>
+            <p class="hinweis" id="hinten-hinweis"></p>
+            <button type="button" class="ton" id="hinten-ton" aria-label="Aussprache anhören"></button>
+          </div>
+        </div>
+
+        <!-- Eintipp-Feld (nur im Modus "Eintippen" sichtbar) -->
+        <form id="tipp-form" class="tipp-form" hidden autocomplete="off">
+          <div class="tipp-zeile">
+            <input id="tipp-eingabe" type="text" lang="it" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Italienisch eintippen und Enter drücken">
+            <button type="submit" id="btn-pruefen" class="knopf haupt">Prüfen</button>
+          </div>
+          <div class="akzente" aria-label="Akzente einfügen">
+            <button type="button">à</button><button type="button">è</button><button type="button">é</button><button type="button">ì</button><button type="button">ò</button><button type="button">ù</button>
+          </div>
+          <div id="rueckmeldung" class="rueckmeldung" hidden></div>
+          <div class="antworten" id="tipp-knoepfe" hidden>
+            <button type="button" id="btn-doch-richtig" class="knopf nochmal" hidden>Doch richtig</button>
+            <button type="button" id="btn-weiter" class="knopf haupt">Weiter (Enter)</button>
+          </div>
+        </form>
+
+        <div class="antworten" id="karten-knoepfe">
+          <button type="button" id="btn-aufdecken" class="knopf haupt">Aufdecken</button>
+          <button type="button" id="btn-nochmal" class="knopf nochmal" hidden>Nochmal</button>
+          <button type="button" id="btn-gewusst" class="knopf gewusst" hidden>Gewusst</button>
+        </div>
+        <p class="tasten" id="tasten">Tastatur: Leertaste = umdrehen · ← Nochmal · → Gewusst · A = anhören</p>
+      </div>
+
+      <div id="fertig" class="fertig" hidden></div>
+    </section>
+
+    <!-- Ansicht 3: Wortliste einer Lektion -->
+    <section id="ansicht-liste" class="ansicht" hidden>
+      <div class="leiste">
+        <a class="zurueck" href="#start">← Übersicht</a>
+        <h1 id="liste-titel" class="lern-titel"></h1>
+        <a id="liste-lernen" class="knopf klein haupt" href="#start">Lernen</a>
+      </div>
+      <div id="liste-balken" class="liste-balken"></div>
+      <input id="suche" class="suche" type="search" placeholder="Suchen, italienisch oder deutsch …" autocomplete="off">
+      <div class="tabelle-wrap">
+        <table class="tabelle">
+          <thead><tr><th>Italienisch</th><th>Deutsch</th><th>Hinweis</th><th>Stapel</th><th></th></tr></thead>
+          <tbody id="liste-inhalt"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p id="stimmen-info">Die Aussprache kommt von der Sprachausgabe deines Browsers. Zweimal auf den Lautsprecher tippen = langsamer.</p>
+    <p id="fuss-speicher">Dein Lernstand wird nur in diesem Browser gespeichert.</p>
+  </footer>
+
+  <!-- Sicherheitsabfrage beim Zurücksetzen -->
+  <div id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-titel" hidden>
+    <div class="dialog-box">
+      <h2 id="dialog-titel">Lernstand wirklich zurücksetzen?</h2>
+      <p id="dialog-text"></p>
+      <div class="knoepfe">
+        <button type="button" id="dialog-nein" class="knopf">Abbrechen</button>
+        <button type="button" id="dialog-ja" class="knopf gefahr">Ja, zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Anmelden: Fenster mit Benutzername und Passwort (Verhalten steht in konto.js) -->
+  <div id="konto-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="konto-titel" hidden>
+    <div class="dialog-box konto-box">
+      <h2 id="konto-titel">Anmelden</h2>
+      <form id="konto-form">
+        <p class="konto-hinweis">Mit einem Konto wird dein Lernstand gespeichert, und du kannst am Handy und am Laptop weiterlernen.</p>
+        <label class="feld">Benutzername
+          <input id="konto-name" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </label>
+        <label class="feld">Passwort (mind. 6 Zeichen)
+          <input id="konto-passwort" type="password" autocomplete="current-password">
+        </label>
+        <p id="konto-fehler" class="konto-fehler" hidden></p>
+        <div class="knoepfe">
+          <button type="button" id="konto-schliessen" class="knopf">Abbrechen</button>
+          <button type="button" id="konto-neu" class="knopf">Neues Konto</button>
+          <button type="submit" class="knopf haupt">Anmelden</button>
+        </div>
+      </form>
+      <div id="konto-angemeldet" hidden>
+        <p id="konto-text"></p>
+        <div class="knoepfe">
+          <button type="button" id="konto-abmelden" class="knopf">Abmelden</button>
+          <button type="button" id="konto-jetzt" class="knopf">Jetzt abgleichen</button>
+          <button type="button" id="konto-schliessen2" class="knopf haupt">Fertig</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Erst die Vokabeln laden, dann das Konto, dann das Programm -->
+  <script src="vokabeln.js"></script>
+  <script src="konto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

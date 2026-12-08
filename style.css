@@ -1,0 +1,289 @@
+/* VOICE   everyday study tool: calm, clear, a little personal
+   IDEA    your own karopapier-Heft and a stack of Karteikarten, like the handwritten page
+   PICTURE the big index card itself, red top rule and ruled lines, Italian word large
+   COLOUR  white grid paper, ink black, rosso aquilano red, highlighter pink from the notes
+   TYPE    Figtree 800 for words and titles + Atkinson Hyperlegible for reading
+   LAYOUT  laptop: lesson cards in a grid, the study card centred and big; phone: one column, buttons under the card */
+
+/* =====================================================================
+   DESIGN – ein kleines "Rezept" aus Variablen.
+   Eine Variable (z. B. --akzent) ist wie ein Farbtopf mit Namen: die ganze
+   Seite benutzt nur diese Namen. Änderst du hier eine Farbe, ändert sie sich
+   überall. light-dark(hell, dunkel) = Farbe im hellen und im dunklen Modus.
+   ===================================================================== */
+
+/* Mare – Adria: tiefes Meerblau, Sand, ruhige Serifenschrift */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3ede2,#0d1b2a);
+  --muster:radial-gradient(light-dark(#e6dccb,#14273b) 1.2px,transparent 1.4px);
+  --muster-groesse:18px 18px;
+  --ink:light-dark(#0e2a47,#e8eef5);
+  --leise:light-dark(#4f6378,#9fb2c6);
+  --rot:light-dark(#0f5c9a,#6cb6ff);
+  --kopf-bg:light-dark(#0e2a47,#071322);
+  --kopf-ink:#f3ede2;
+  --marker:light-dark(#bfe0f5,#1e4a70);
+  --kopf-marker:rgba(108,182,255,.45);
+  --karte:light-dark(#fffdf8,#132538);
+  --linie:light-dark(#e9e1d2,#1d3349);
+  --rand:light-dark(#d9ccb5,#29435e);
+  --knopf:light-dark(#0e2a47,#6cb6ff);
+  --knopf-ink:light-dark(#fffdf8,#0d1b2a);
+  --richtig:light-dark(#1d7a4e,#6fd8a0);
+  --falsch:light-dark(#b3261e,#ff8a80);
+  /* Stapel-Farben: von "noch neu" (sandig) über warm bis "gekonnt" (Meerblau) */
+  --s0:light-dark(#e3d8c4,#2b3d52);
+  --s1:light-dark(#e07a5f,#e88a70);
+  --s2:light-dark(#f2b84b,#f2c264);
+  --s3:light-dark(#7fb7a0,#7fc4a8);
+  --s4:light-dark(#4a90c8,#5fa8e0);
+  --s5:light-dark(#0e2a47,#cfe4f7);
+  --titel-schrift:"DM Serif Display",Georgia,serif;
+  --text-schrift:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --titel-gewicht:400;
+  --ecken:14px;
+  --karten-linien:transparent;
+}
+
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{
+  background-color:var(--bg);
+  background-image:var(--muster);
+  background-size:var(--muster-groesse);
+  color:var(--ink);
+  font:16px/1.55 var(--text-schrift);
+  overflow-x:clip;
+}
+h1,h2,h3,.wort,.logo,.zahl{font-family:var(--titel-schrift);font-weight:var(--titel-gewicht);letter-spacing:-.01em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--rot);outline-offset:2px}
+
+/* ---------- Kopf ---------- */
+.kopf{background:var(--kopf-bg);color:var(--kopf-ink);padding:18px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.logo{text-decoration:none;font-size:28px;line-height:1.1}
+.marker{background:linear-gradient(transparent 55%,var(--kopf-marker) 55%);padding:0 4px}
+.logo-zusatz{font-weight:500}
+.kopf-info{margin:0;opacity:.9}
+
+main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px}
+
+/* ---------- Startseite ---------- */
+.ordner{margin-bottom:40px}
+.ordner-kopf{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.ordner-kopf h2{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+.ordner-kopf p{margin:4px 0 0;color:var(--leise)}
+.ordner-statistik{display:flex;gap:24px;flex-wrap:wrap}
+.zahl{font-size:30px;line-height:1;display:block;white-space:nowrap}
+.zahl-text{color:var(--leise);font-size:14px}
+
+.lektionen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.lektion{
+  background:var(--karte);border:1px solid var(--rand);border-top:5px solid var(--rot);border-radius:var(--ecken);
+  padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:0 2px 0 var(--rand);
+}
+.lektion h3{margin:0;font-size:21px;line-height:1.2}
+.lektion .info{margin:0;color:var(--leise);font-size:15px}
+.lektion .stand{font-size:14px;color:var(--leise);margin-top:auto}
+.balken{height:8px;background:var(--linie);border-radius:4px;overflow:hidden}
+.balken>div{height:100%;background:var(--rot);border-radius:4px;transition:width .3s}
+.lektion .knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.lektion.alle{border-top-color:var(--ink);background:var(--karte)}
+
+/* ---------- Knöpfe ---------- */
+.knopf{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+  border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;
+  text-decoration:none;cursor:pointer;font-size:16px;
+}
+.knopf.klein{min-height:40px;padding:0 16px;font-size:15px}
+.knopf.haupt{background:var(--knopf);border-color:var(--knopf);color:var(--knopf-ink)}
+.knopf.nochmal{border-color:var(--rot);color:var(--rot)}
+.knopf.gewusst{background:var(--knopf);border-color:var(--knopf);color:var(--knopf-ink)}
+.knopf:hover{filter:brightness(1.12)}
+.knopf:active{transform:translateY(1px)}
+
+/* ---------- Lernen ---------- */
+.leiste{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-bottom:16px}
+.zurueck{text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.lern-titel{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.1;flex:1}
+.zaehler{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.optionen{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:14px}
+.umschalter{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--karte)}
+.umschalter button{border:0;background:transparent;min-height:42px;padding:0 14px;cursor:pointer;font-weight:700;font-size:15px}
+.umschalter button[aria-pressed=true]{background:var(--knopf);color:var(--knopf-ink)}
+.haken{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+.haken input{width:20px;height:20px;accent-color:var(--rot)}
+
+.fortschritt{height:6px;background:var(--linie);border-radius:3px;margin-bottom:22px;overflow:hidden}
+.fortschritt>div{height:100%;width:0;background:var(--rot);transition:width .3s}
+
+#karten-bereich{display:flex;flex-direction:column;align-items:center}
+.karte{
+  position:relative;width:min(100%,680px);min-height:clamp(280px,42vh,380px);
+  perspective:1400px;cursor:pointer;outline-offset:6px;
+}
+.seite{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:46px 28px 40px;text-align:center;border-radius:var(--ecken);
+  background:var(--karte);border:1px solid var(--rand);border-top:8px solid var(--rot);
+  background-image:repeating-linear-gradient(var(--karte) 0 39px,var(--karten-linien) 39px 40px);
+  background-position:0 70px;
+  box-shadow:0 3px 0 var(--rand),0 14px 30px -18px rgba(0,0,0,.35);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:transform .45s cubic-bezier(.3,.7,.3,1);
+}
+.hinten{transform:rotateY(180deg)}
+.karte.umgedreht .vorne{transform:rotateY(-180deg)}
+.karte.umgedreht .hinten{transform:rotateY(0)}
+.sprache{position:absolute;top:12px;left:18px;font-size:14px;font-weight:700;color:var(--rot)}
+.wort{font-size:clamp(28px,5.2vw,46px);font-weight:800;line-height:1.15;margin:0;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.hinweis{margin:14px 0 0;color:var(--leise);font-size:16px;max-width:52ch}
+.hinweis:empty{display:none}
+.hinweis .achtung{color:var(--rot);font-weight:700}
+.tipp{position:absolute;bottom:12px;font-size:13px;color:var(--leise)}
+.ton{
+  position:absolute;top:8px;right:10px;width:48px;height:48px;border-radius:50%;
+  border:2px solid var(--ink);background:var(--karte);cursor:pointer;display:grid;place-items:center;
+}
+.ton svg{width:24px;height:24px}
+.ton.spielt{background:var(--marker)}
+
+.antworten{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center;width:min(100%,680px)}
+.antworten .knopf{flex:1 1 180px;min-height:54px;font-size:18px}
+.tasten{color:var(--leise);font-size:14px;text-align:center;margin-top:14px}
+
+.fertig{max-width:680px;margin:10px auto 0;text-align:center;background:var(--karte);border:1px solid var(--rand);border-top:8px solid var(--rot);border-radius:var(--ecken);padding:32px 24px}
+.fertig h2{font-size:clamp(32px,5vw,44px);margin:0 0 8px;line-height:1.05}
+.fertig .ergebnis{display:flex;justify-content:center;gap:36px;margin:18px 0 24px}
+.fertig .knoepfe{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* ---------- Stapel ---------- */
+.s0{--sf:var(--s0)}.s1{--sf:var(--s1)}.s2{--sf:var(--s2)}.s3{--sf:var(--s3)}.s4{--sf:var(--s4)}.s5{--sf:var(--s5)}
+/* Variantenwahl auf der Startseite */
+/* ---------- Vorschau der Monster-Entwicklung (unten auf der Startseite) ---------- */
+.vorschau{margin-top:34px;padding:12px 16px;border:2px dashed var(--rand);border-radius:var(--ecken);background:var(--papier,transparent)}
+.vorschau.an{position:sticky;bottom:10px;z-index:5;background:var(--karte);border-style:solid;border-color:var(--rot);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.vorschau-text{margin:0;color:var(--leise);font-size:15px}
+.vorschau-regler{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.vorschau-regler input{flex:1;min-width:160px;accent-color:var(--rot);height:28px}
+.vorschau-regler output{min-width:3.5em;font-weight:700;text-align:right}
+
+/* Karteikasten mit Fächern – Variante "Original" */
+.v-kasten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:6px;background:color-mix(in srgb,var(--rand) 45%,var(--karte));border-radius:8px}
+.fach{position:relative;height:64px;background:var(--karte);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.fach .fuellung{position:relative;background:var(--sf);border-radius:3px 3px 0 0;margin:0 4px;transition:height .3s}
+.fach b{position:absolute;top:3px;left:0;right:0;text-align:center;font-size:13px;z-index:1}
+.fach span{font-size:12px;font-weight:700;text-align:center;line-height:18px;background:color-mix(in srgb,var(--sf) 35%,var(--karte));border-top:2px solid var(--sf)}
+
+.liste-balken{max-width:520px;margin-bottom:16px}
+.fertig .v-kasten,.fertig .mit-tier{margin:10px auto 14px;max-width:420px}
+
+/* ---------- Lernmonster ---------- */
+.mit-tier{display:flex;align-items:flex-end;gap:10px}
+.mit-tier .v-kasten{flex:1}
+.tier{flex:none;width:84px;display:flex;justify-content:center;line-height:0}
+
+/* Ruhige Bewegung: atmen, blinzeln, Eier wackeln ab und zu ein bisschen */
+.monster{overflow:visible}
+.monster .koerper{transform-origin:30px 56px;animation:atmen 3.6s ease-in-out infinite}
+.monster .augen{transform-box:fill-box;transform-origin:center;animation:blinzeln 5.5s infinite}
+.monster .ei{transform-origin:30px 55px}
+.monster.stufe1 .ei{animation:wackeln 6s ease-in-out infinite}
+.monster.stufe2 .ei{animation:wackeln 3.5s ease-in-out infinite}
+.monster.stufe3{animation:atmen 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.monster .funkeln{animation:funkeln 2.4s ease-in-out infinite}
+.monster .winken{transform-origin:47px 38px;animation:winkt 2.2s ease-in-out infinite}
+.monster .flattern{transform-origin:30px 34px;animation:flattern 3s ease-in-out infinite}
+.monster .pendeln{transform-origin:30px 6px;animation:pendeln 5s ease-in-out infinite}
+@keyframes flattern{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.88)}}
+@keyframes pendeln{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes winkt{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes atmen{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.97)}}
+@keyframes blinzeln{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wackeln{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}95%{transform:rotate(-2deg)}}
+@keyframes funkeln{0%,100%{opacity:.2}50%{opacity:1}}
+.stapel-marke{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--sf) 30%,var(--karte));border:1.5px solid var(--sf);white-space:nowrap}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--sf) 30%,var(--karte));border:1.5px solid var(--sf);white-space:nowrap}
+.block-wahl{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.block-wahl select{min-height:40px;font-size:16px;padding:0 8px;border:2px solid var(--rand);border-radius:10px;background:var(--karte);color:var(--ink)}
+.zuruecksetzen{margin-top:22px}
+.zuruecksetzen .knopf{border-color:var(--rand);color:var(--leise);font-weight:400}
+.dialog{position:fixed;inset:0;background:rgba(7,19,34,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.dialog-box{background:var(--karte);border-radius:var(--ecken);border-top:8px solid var(--falsch);padding:24px;max-width:440px;width:100%}
+.dialog-box h2{margin:0 0 8px;font-size:26px;line-height:1.15}
+.dialog-box .knoepfe{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.knopf.gefahr{background:var(--falsch);border-color:var(--falsch);color:#fff}
+
+/* ---------- Eintippen ---------- */
+.tipp-info{margin:0;color:var(--leise)}
+.tippmodus{cursor:default}
+.tippmodus .tipp{display:none}
+.tipp-form{width:min(100%,680px);margin-top:20px}
+.tipp-zeile{display:flex;gap:10px}
+.tipp-zeile input{flex:1;min-height:54px;font:18px/1.2 var(--text-schrift);padding:0 16px;border:2px solid var(--rand);border-radius:12px;background:var(--karte);color:var(--ink)}
+.tipp-zeile input:focus{border-color:var(--rot);outline:none}
+.tipp-zeile input.richtig{border-color:var(--richtig)}
+.tipp-zeile input.falsch{border-color:var(--falsch)}
+.tipp-zeile input.nachtippen{border-color:var(--rot);border-style:dashed}
+.tipp-zeile input.nachtippen.falsch{border-color:var(--falsch)}
+.nachtippen-text{margin:8px 0 0;font-size:16px;color:var(--ink)}
+.tipp-zeile .knopf{min-height:54px}
+.akzente{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.akzente button{min-width:44px;min-height:40px;border:1.5px solid var(--rand);border-radius:10px;background:var(--karte);cursor:pointer;font-size:18px}
+.rueckmeldung{margin-top:14px;padding:12px 16px;border-radius:12px;border:2px solid;font-size:17px}
+.rueckmeldung.richtig{border-color:var(--richtig);color:var(--richtig)}
+.rueckmeldung.falsch{border-color:var(--falsch)}
+.rueckmeldung b{display:block;font-size:19px}
+.rueckmeldung.falsch b{color:var(--falsch)}
+.rueckmeldung s{color:var(--leise)}
+.tipp-form .antworten{margin-top:14px;width:100%}
+
+/* ---------- Liste ---------- */
+.suche{width:100%;max-width:520px;min-height:46px;font-size:16px;padding:0 14px;border:2px solid var(--rand);border-radius:10px;background:var(--karte);color:var(--ink);margin-bottom:14px}
+.tabelle-wrap{overflow-x:auto;background:var(--karte);border:1px solid var(--rand);border-radius:var(--ecken)}
+.tabelle{width:100%;border-collapse:collapse}
+.tabelle th,.tabelle td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--linie);vertical-align:top}
+.tabelle th{font-size:14px;color:var(--leise)}
+.tabelle td:first-child{font-weight:700}
+.tabelle td.hw{color:var(--leise);font-size:15px}
+.tabelle .ton{position:static;width:40px;height:40px}
+.tabelle .ton svg{width:20px;height:20px}
+.punkt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rot);margin-right:8px;vertical-align:middle}
+.punkt.leer{background:transparent;border:1.5px solid var(--rand)}
+
+.fuss{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;color:var(--leise);font-size:14px}
+.fuss p{margin:4px 0}
+
+@media (max-width:600px){
+  .kopf-info{display:none}
+  .umschalter{width:100%}
+  .umschalter button{flex:1;padding:0 6px;font-size:14px}
+  .tasten{display:none}
+  .seite{padding:50px 18px 40px}
+  .tabelle thead{display:none}
+  .tabelle tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 0;border-bottom:1px solid var(--linie)}
+  .tabelle td{border:0;padding:2px 12px;grid-column:1}
+  .tabelle td:nth-child(5){grid-row:1 / span 4;grid-column:2;align-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .seite,.balken>div,.fortschritt>div{transition:none}
+  .monster,.monster *{animation:none !important}
+}
+
+/* ---------- Konto (Anmelden, konto.js) ---------- */
+.konto-knopf{margin-left:auto;align-self:center;border:1.5px solid var(--kopf-ink);border-radius:999px;background:transparent;color:var(--kopf-ink);min-height:40px;padding:0 14px;cursor:pointer;font-weight:700;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.konto-knopf:hover{background:rgba(255,255,255,.12)}
+.konto-box{border-top-color:var(--knopf)}
+.konto-hinweis{margin:0 0 12px;color:var(--leise)}
+.feld{display:block;font-weight:700;margin-bottom:12px}
+.feld input{display:block;width:100%;margin-top:4px;min-height:46px;font-size:16px;padding:0 12px;border:2px solid var(--rand);border-radius:10px;background:var(--bg);color:var(--ink)}
+.konto-fehler{color:var(--falsch);font-weight:700;margin:0}
