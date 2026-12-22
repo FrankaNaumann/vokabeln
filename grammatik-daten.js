@@ -109,23 +109,6 @@ const THEMEN = [
   { kat: "verben", level: "A1", titel: "Verben mit -isc-",
     tabellen: [konj(["finire"], ["fin[isco]", "fin[isci]", "fin[isce]", "fin[iamo]", "fin[ite]", "fin[iscono]"])],
     zeilen: [["genauso", "capire, preferire, pulire, spedire"]] },
-  { kat: "verben", level: "A1", titel: "Unregelmäßige Verben (Präsens)",
-    tabellen: [
-      konj(["fare", "andare", "venire", "stare"],
-        ["faccio", "fai", "fa", "facciamo", "fate", "fanno"],
-        ["vado", "vai", "va", "andiamo", "andate", "vanno"],
-        ["vengo", "vieni", "viene", "veniamo", "venite", "vengono"],
-        ["sto", "stai", "sta", "stiamo", "state", "stanno"]),
-      konj(["dare", "dire", "sapere"],
-        ["do", "dai", "dà", "diamo", "date", "danno"],
-        ["dico", "dici", "dice", "diciamo", "dite", "dicono"],
-        ["so", "sai", "sa", "sappiamo", "sapete", "sanno"]),
-      konj(["potere", "volere", "dovere"],
-        ["posso", "puoi", "può", "possiamo", "potete", "possono"],
-        ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono"],
-        ["devo", "devi", "deve", "dobbiamo", "dovete", "devono"])
-    ],
-    zeilen: [["+ Infinitiv", "Posso entrare? · Devo studiare."]] },
   { kat: "verben", level: "A1", titel: "piacere", zeilen: [
     ["mi piace", "+ Singular oder Verb: Mi piace la pizza. · Mi piace leggere."],
     ["mi piacciono", "+ Plural: Mi piacc[iono] gli spaghetti."],

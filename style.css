@@ -83,16 +83,19 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px}
 
 /* ---------- Startseite ---------- */
 .ordner{margin-bottom:40px}
-.ordner-kopf{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
-.ordner-kopf h2{font-size:clamp(28px,3.4vw,34px);line-height:1.1;margin:0} /* gleich groß wie der Titel auf der Grammatik-Seite */
-.ordner-kopf p{margin:4px 0 0;color:var(--leise)}
+.ordner-kopf{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:4px 24px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--rand)}
+.seiten-kopf{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.seiten-titel{font-size:clamp(28px,3.4vw,34px);line-height:1.1;margin:0} /* gleich groß wie der Titel auf der Grammatik-Seite */
+.ordner-kopf h2{font-size:23px;line-height:1.15;margin:0}
+.ordner-zahlen{color:var(--leise);font-size:15px}
+.ordner-kopf p{margin:2px 0 0;color:var(--leise)}
 .ordner-statistik{display:flex;gap:24px;flex-wrap:wrap}
 .zahl{font-size:30px;line-height:1;display:block;white-space:nowrap}
 .zahl-text{color:var(--leise);font-size:14px}
 
 .lektionen{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
 .lektion{
-  background:var(--karte);border:1px solid var(--rand);border-top:5px solid var(--rot);border-radius:var(--ecken);
+  background:var(--karte);border:1px solid var(--rand);border-top:5px solid var(--set-farbe,var(--rot));border-radius:var(--ecken);
   padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;
   box-shadow:0 2px 0 var(--rand);
 }

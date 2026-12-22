@@ -162,7 +162,6 @@ if (!window.Lernstand) {
     inhalt.textContent = "";
     if (!sichtbar.length) {
       info.textContent = "Kein Niveau gewählt";
-      inhalt.appendChild(el("p", "gr-leer", "Klick oben auf einen Reiter, z. B. A1."));
       return;
     }
     const examZahl = sichtbar.filter((t) => t.exam).length;

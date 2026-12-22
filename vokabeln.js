@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    So ist die Datei aufgebaut:
 
-   KURSE  = Liste von Ordnern (z. B. "Midterm", später "Finale" ...)
+   KURSE  = Liste von Sets (z. B. "Midterm", später weitere ...)
      └─ lektionen = Liste von Lektionen in diesem Ordner
           └─ karten = Liste von Karten
 
@@ -14,8 +14,10 @@
    Wichtig: Jede Zeile endet mit einem Komma, Texte stehen in "Anführungszeichen".
    Ein ⚠ im Hinweis markiert Wörter, die leicht verwechselt werden.
 
-   Neuen Ordner anlegen:  den Block { id: "midterm", ... } kopieren,
+   Neues Set anlegen:  den Block { id: "midterm", ... } kopieren,
    ganz unten vor der letzten "];" einfügen und id + titel ändern.
+   Mit farbe: "#2a6f60" bekommt das Set einen anders farbigen Rand
+   (ohne farbe bleibt er blau). Oben auf der Seite steht die Summe über alle Sets.
    ===================================================================== */
 
 const KURSE = [

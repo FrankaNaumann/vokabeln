@@ -19,9 +19,8 @@
   --schreib:"Special Elite","Courier New",monospace;
 }
 
-.gr-kopf{margin-bottom:18px}
+.gr-kopf{margin-bottom:14px}
 .gr-titel{font-size:clamp(28px,3.4vw,34px);line-height:1.1;margin:0} /* wie "Midterm" auf der Vokabelseite */
-.gr-unter{margin:4px 0 0;color:var(--leise)}
 
 /* ---------- Reiter A1 … B2 ---------- */
 .gr-reiter{display:flex;align-items:flex-end;gap:6px;padding-left:18px}
@@ -29,24 +28,24 @@
   flex:0 1 190px;min-width:0;
   height:calc(44px + var(--stufe) * 10px);
   display:flex;align-items:flex-start;gap:10px;
-  padding:7px 14px;border:1.5px solid var(--kante);border-bottom:0;border-radius:12px 12px 0 0;
-  background:var(--reiter);color:var(--reiter-ink);
-  font-family:var(--schreib);font-size:20px;line-height:1.1;cursor:pointer;position:relative;
+  padding:9px 16px;border:1px solid var(--rand);border-bottom:0;border-radius:var(--ecken) var(--ecken) 0 0;
+  background:var(--karte);color:var(--ink);box-shadow:inset 0 -6px 8px -8px rgba(0,0,0,.25);
+  font-family:var(--text-schrift);font-weight:700;font-size:18px;line-height:1.2;cursor:pointer;position:relative;
 }
-.gr-tab:hover{filter:brightness(.97)}
-.gr-tab.an{background:var(--tab);border-color:var(--tab);color:#fff}
+.gr-tab:hover{background:color-mix(in srgb,var(--tab) 10%,var(--karte))}
+.gr-tab.an{background:var(--tab);border-color:var(--tab);color:#fff;box-shadow:none}
 .gr-tab.oben{z-index:3;margin-bottom:-2px;height:calc(46px + var(--stufe) * 10px)}
 .gr-tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.gr-haken{flex:none;width:16px;height:16px;margin-top:3px;border:1.5px solid currentColor;border-radius:4px;display:grid;place-items:center}
+.gr-haken{flex:none;width:16px;height:16px;margin-top:3px;border:1.5px solid currentColor;border-radius:5px;display:grid;place-items:center}
 .gr-haken svg{width:12px;height:12px;opacity:0}
 .gr-tab.an .gr-haken svg{opacity:1}
 
 /* ---------- Die Karteikarte ---------- */
 .gr-blatt{
   position:relative;background-color:var(--bg);background-image:var(--muster);background-size:var(--muster-groesse);
-  border:1.5px solid var(--kante);border-top:6px solid var(--blatt);
+  border:1px solid var(--rand);border-top:6px solid var(--blatt);
   border-radius:0 var(--ecken) var(--ecken) var(--ecken);padding:14px 18px 20px;
-  box-shadow:0 2px 0 var(--schatten1),0 5px 0 var(--schatten2),0 8px 0 var(--schatten1);
+  box-shadow:0 2px 0 var(--rand);
 }
 .gr-blatt-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-bottom:10px;margin-bottom:6px;border-bottom:1.5px solid light-dark(#e9a5a0,#7a3a3a)}
 .gr-info{margin:0;font-size:15px;color:var(--leise)}
@@ -111,7 +110,7 @@
 /* Handy */
 @media (max-width:600px){
   .gr-reiter{padding-left:6px;gap:4px}
-  .gr-tab{font-size:18px;padding:6px 8px;gap:6px;height:calc(40px + var(--stufe) * 8px)}
+  .gr-tab{font-size:16px;padding:7px 8px;gap:6px;height:calc(40px + var(--stufe) * 8px)}
   .gr-tab.oben{height:calc(42px + var(--stufe) * 8px)}
   .gr-haken{width:15px;height:15px;margin-top:3px}
   .gr-blatt{padding:12px 12px 14px}
