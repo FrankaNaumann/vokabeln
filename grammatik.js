@@ -10,6 +10,16 @@
   Die Auswahl merkt sich der Browser (localStorage).
 */
 
+// Damit der Anmelden-Knopf (konto.js) auch hier funktioniert: Zugriff auf den
+// Lernstand der Karteikarten (gleicher Speicher wie in app.js).
+if (!window.Lernstand) {
+  const LERN = "vokabeln-karteikasten-v2";
+  window.Lernstand = {
+    holen: () => { try { return JSON.parse(localStorage.getItem(LERN)) || {}; } catch (e) { return {}; } },
+    ersetzen: (neu) => { try { localStorage.setItem(LERN, JSON.stringify(neu)); } catch (e) {} }
+  };
+}
+
 (function () {
   const { KATEGORIEN, THEMEN } = window.GRAMMATIK;
   const LEVEL = [
