@@ -5,6 +5,7 @@
    ===================================================================== */
 
 .gr{
+  max-width:1640px; /* breiter als die Vokabelseite: der Spickzettel ist ein großes Blatt, so passt größere Schrift in 3 Spalten */
   --papier:light-dark(#fffdf8,#132538);
   --reiter:light-dark(#e9dcc0,#2a3a4d);
   --reiter-ink:light-dark(#4a3b1f,#d8cfbd);
@@ -82,16 +83,16 @@
 }
 .gr-thema-titel{margin:0;font-size:19px;line-height:1.2;color:var(--ink)}
 .gr-thema-level{font-family:var(--schreib);font-size:13px;color:var(--leise)}
-.gr-thema-rumpf{padding:6px 14px 12px;font-size:15px;line-height:1.45}
+.gr-thema-rumpf{padding:6px 14px 12px;font-size:17px;line-height:1.45}
 
 /* Regeln: links fett blau, rechts Text */
-.gr-zeilen{display:grid;grid-template-columns:108px 1fr;gap:4px 12px}
+.gr-zeilen{display:grid;grid-template-columns:118px 1fr;gap:4px 12px}
 .gr-schluessel{font-weight:700;color:var(--schluessel)}
 .gr-mark{background:color-mix(in srgb,var(--kat) 38%,var(--misch));color:inherit;font-weight:700;border-radius:3px;padding:0 2px}
 
 /* Konjugationen untereinander */
 .gr-konj{display:grid;grid-template-columns:52px repeat(var(--spalten),auto);justify-content:start;gap:1px 12px;margin-bottom:8px;overflow-x:auto}
-.gr-konj[data-viele]{font-size:14px;gap:1px 8px;grid-template-columns:46px repeat(var(--spalten),auto)}
+.gr-konj[data-viele]{font-size:15.5px;gap:1px 8px;grid-template-columns:46px repeat(var(--spalten),auto)}
 .gr-konj-kopf{font-size:13px;color:var(--leise);font-weight:700;border-bottom:1px solid var(--box-rand);padding-bottom:2px}
 .gr-konj-person{color:var(--leise)}
 .gr-konj-form{white-space:nowrap}
