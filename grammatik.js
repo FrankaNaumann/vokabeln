@@ -176,8 +176,11 @@ if (!window.Lernstand) {
       spalte.dataset.kat = kat.id;
       const k = el("h2", "gr-kat-kopf");
       k.append(el("span", "", kat.name), el("span", "gr-kat-zahl", themen.length === 1 ? "1 Thema" : themen.length + " Themen"));
-      spalte.appendChild(k);
-      themen.forEach((t) => spalte.appendChild(zeichneThema(t, kat)));
+      // Überschrift und erstes Thema in einen Block, damit die Überschrift nie allein am Spaltenende steht
+      const anfang = el("div", "gr-kat-anfang");
+      anfang.append(k, zeichneThema(themen[0], kat));
+      spalte.appendChild(anfang);
+      themen.slice(1).forEach((t) => spalte.appendChild(zeichneThema(t, kat)));
       inhalt.appendChild(spalte);
     });
   }
