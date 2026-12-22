@@ -18,7 +18,7 @@
   --schreib:"Special Elite","Courier New",monospace;
 }
 
-.gr-kopf{margin-bottom:27.6px} /* so beginnt der Zettel auf derselben Höhe wie die Linie unter "Midterm" auf der Vokabelseite */
+.gr-kopf{margin-bottom:41.65px} /* so beginnt der Zettel auf derselben Höhe wie die Lektionen auf der Vokabelseite */
 .gr-titel{font-size:clamp(28px,3.4vw,34px);line-height:1.1;margin:0} /* wie "Midterm" auf der Vokabelseite */
 
 /* ---------- Reiter A1 … B2 ---------- */
@@ -43,7 +43,7 @@
 .gr-blatt{
   position:relative;background-color:var(--bg);background-image:var(--muster);background-size:var(--muster-groesse);
   border:1px solid var(--rand);border-top:6px solid var(--blatt);
-  border-radius:0 var(--ecken) var(--ecken) var(--ecken);padding:14px 18px 20px;
+  border-radius:var(--ecken);padding:14px 18px 20px;
   box-shadow:0 2px 0 var(--rand);
 }
 .gr-blatt-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--rand)}
