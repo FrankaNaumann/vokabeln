@@ -385,14 +385,10 @@
         </article>`;
       };
       const z = verteilung(alle);
-      return `<div class="ordner">
+      return `<div class="ordner"${kurs.farbe ? ` style="--set-farbe:${esc(kurs.farbe)}"` : ""}>
         <div class="ordner-kopf">
           <div><h2>${esc(kurs.titel)}</h2><p>${esc(kurs.untertitel || "")}</p></div>
-          <div class="ordner-statistik">
-            <div><span class="zahl">${alle.length}</span><span class="zahl-text">Karten</span></div>
-            <div><span class="zahl">${alle.filter(istFaellig).length}</span><span class="zahl-text">heute fällig</span></div>
-            <div><span class="zahl">${z[GEKONNT]}</span><span class="zahl-text">gekonnt</span></div>
-          </div>
+          <p class="ordner-zahlen">${alle.length} Karten · ${alle.filter(istFaellig).length} fällig · ${z[GEKONNT]} gekonnt</p>
         </div>
         <div class="lektionen">${kurs.lektionen.map((l, i) => kachel(lektionen[l.id], i)).join("")}</div>
         <div class="zuruecksetzen">
@@ -413,7 +409,17 @@
         <button type="button" class="knopf klein" id="vorschau-spielen">▶ Abspielen</button>
       </div>` : ""}
     </section>`;
-    $("ansicht-start").innerHTML = html + box;
+    // Seitenkopf: Summe über alle Sets
+    const gesamt = KURSE.flatMap((kurs) => kurs.lektionen.flatMap((l) => lektionen[l.id].karten));
+    const kopf = `<div class="seiten-kopf">
+      <h1 class="seiten-titel">Meine Karteikarten</h1>
+      <div class="ordner-statistik">
+        <div><span class="zahl">${gesamt.length}</span><span class="zahl-text">Karten</span></div>
+        <div><span class="zahl">${gesamt.filter(istFaellig).length}</span><span class="zahl-text">heute fällig</span></div>
+        <div><span class="zahl">${verteilung(gesamt)[GEKONNT]}</span><span class="zahl-text">gekonnt</span></div>
+      </div>
+    </div>`;
+    $("ansicht-start").innerHTML = kopf + html + box;
     zeichneTiere();
   }
 
