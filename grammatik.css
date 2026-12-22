@@ -5,7 +5,6 @@
    ===================================================================== */
 
 .gr{
-  max-width:1640px; /* breiter als die Vokabelseite: der Spickzettel ist ein großes Blatt, so passt größere Schrift in 3 Spalten */
   --papier:light-dark(#fffdf8,#132538);
   --reiter:light-dark(#e9dcc0,#2a3a4d);
   --reiter-ink:light-dark(#4a3b1f,#d8cfbd);
@@ -51,7 +50,7 @@
 .gr-info{margin:0;font-size:15px;color:var(--leise)}
 
 .gr-stempel{
-  font-family:var(--schreib);font-size:18px;letter-spacing:.08em;text-transform:uppercase;
+  font-family:var(--text-schrift);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;
   padding:4px 14px;border-radius:6px;cursor:pointer;
   background:transparent;color:light-dark(#8a7a5c,#b9ab90);border:2.5px dashed light-dark(#b8a47c,#6b7c90);
 }

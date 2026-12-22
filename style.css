@@ -79,7 +79,7 @@ button{font:inherit;color:inherit}
 .kopf-nav + .konto-knopf{margin-left:6px}
 
 
-main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px}
+main{max-width:1640px;margin:0 auto;padding:28px max(5vw,16px) 40px}
 
 /* ---------- Startseite ---------- */
 .ordner{margin-bottom:40px}
@@ -272,7 +272,7 @@ body:has(.dialog:not([hidden])){overflow:hidden} /* Seite dahinter bewegt sich n
 .punkt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rot);margin-right:8px;vertical-align:middle}
 .punkt.leer{background:transparent;border:1.5px solid var(--rand)}
 
-.fuss{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;color:var(--leise);font-size:14px}
+.fuss{max-width:1640px;margin:0 auto;padding:0 max(5vw,16px) 32px;color:var(--leise);font-size:14px}
 .fuss p{margin:4px 0}
 
 @media (max-width:600px){
