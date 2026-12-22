@@ -71,6 +71,13 @@ button{font:inherit;color:inherit}
 .marker{background:linear-gradient(transparent 55%,var(--kopf-marker) 55%);padding:0 4px}
 .logo-zusatz{font-weight:500}
 .kopf-info{margin:0;opacity:.9}
+/* Navigation oben: Karteikarten | Grammatik */
+.kopf-nav{margin-left:auto;display:flex;gap:4px;align-self:center}
+.kopf-nav a{color:var(--kopf-ink);text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.kopf-nav a:hover{background:rgba(255,255,255,.12)}
+.kopf-nav a[aria-current="page"]{background:var(--kopf-ink);color:var(--kopf-bg)}
+.kopf-nav + .konto-knopf{margin-left:6px}
+
 
 main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 40px}
 
@@ -267,6 +274,7 @@ body:has(.dialog:not([hidden])){overflow:hidden} /* Seite dahinter bewegt sich n
 
 @media (max-width:600px){
   .kopf-info{display:none}
+  .kopf-nav{margin-left:0}
   .umschalter{width:100%}
   .umschalter button{flex:1;padding:0 6px;font-size:14px}
   .tasten{display:none}

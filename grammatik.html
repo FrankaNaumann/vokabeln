@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  grammatik.html = die Seite mit dem Grammatik-Spickzettel.
+  Der Inhalt steht in grammatik-daten.js, das Aussehen in grammatik.css,
+  und was beim Klicken auf die Reiter passiert, steht in grammatik.js.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grammatik · Vocabolario Italiano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="grammatik.css">
+</head>
+<body>
+
+  <header class="kopf">
+    <a class="logo" href="index.html#start"><span class="marker">Vocabolario</span> <span class="logo-zusatz">Italiano</span></a>
+    <p class="kopf-info">Karteikarten fürs Leben in L'Aquila</p>
+    <nav class="kopf-nav" aria-label="Bereiche">
+      <a href="index.html#start">Karteikarten</a>
+      <a href="grammatik.html" aria-current="page">Grammatik</a>
+    </nav>
+  </header>
+
+  <main class="gr">
+    <h1 class="gr-titel">Mein Grammatik-Spickzettel</h1>
+    <p class="gr-unter">Wähle oben dein Niveau. Höhere Stufen zeigen alles darunter mit.</p>
+
+    <!-- Die Reiter A1 bis B2 (werden von grammatik.js gefüllt) -->
+    <div id="gr-reiter" class="gr-reiter" role="group" aria-label="Niveau"></div>
+
+    <!-- Die Karteikarte -->
+    <section id="gr-blatt" class="gr-blatt" aria-live="polite">
+      <div class="gr-blatt-kopf">
+        <button type="button" id="gr-stempel" class="gr-stempel" aria-pressed="false">Exam</button>
+        <p id="gr-info" class="gr-info"></p>
+      </div>
+      <div id="gr-inhalt" class="gr-inhalt"></div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p>A1 „Exam“ = Stoff aus meiner Midterm-Zusammenfassung. A2 bis B2 nach den offiziellen CILS-Lehrplänen (Università per Stranieri di Siena).</p>
+  </footer>
+
+  <script src="grammatik-daten.js"></script>
+  <script src="grammatik.js"></script>
+</body>
+</html>
