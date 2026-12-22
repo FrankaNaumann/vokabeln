@@ -74,3 +74,10 @@ Jede Lektion hat ein eigenes Wesen. Es wächst mit dem Durchschnitt deiner Stape
 Ei → Ei mit Rissen → schlüpft → Baby → Jungtier → erwachsen (erst wenn alle Karten mindestens auf Stapel 4 sind) → mit Krone (alles gekonnt).
 Welches Wesen zu welcher Lektion gehört, steht in app.js in der Liste WESEN_REIHE. Für eine neue Lektion geht die Liste wieder von vorne los.
 Unten auf der Startseite kannst du mit „Monster-Entwicklung ausprobieren“ einen Schieberegler einschalten. Er zeigt ausgedachte Zahlen und ändert nichts an deinem Lernstand.
+
+## Grammatik-Spickzettel
+
+Die Seite `grammatik.html` zeigt den Spickzettel im Karteikasten-Design.
+
+- **Inhalt:** `grammatik-daten.js`. Jedes Thema hat Kategorie, Level (A1–B2), `exam: true` (kommt im Midterm dran), Titel und Zeilen `["Schlüssel", "Text"]`. Was in `[eckigen Klammern]` steht, bekommt den Textmarker – bitte sparsam.
+- **Aussehen:** `grammatik.css`. **Reiter-Logik:** `grammatik.js`.
